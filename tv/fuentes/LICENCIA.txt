@@ -1,0 +1,5 @@
+Instrument Serif: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+Inter Tight: Copyright 2022 The Inter Project Authors (https://github.com/rsms/inter-tight)
+
+Las dos se distribuyen con la SIL Open Font License, versión 1.1: https://scripts.sil.org/OFL
+Estos archivos son un recorte con los caracteres latinos, para que la página cargue rápido.

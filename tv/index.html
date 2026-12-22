@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- connect-src: la MISMA dirección del relevo que config.js (cambiar las dos juntas). Mientras diga DIRECCION-NEUTRA-DEL-RELEVO, la página no se conecta. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src wss://DIRECCION-NEUTRA-DEL-RELEVO ws://localhost:* ws://127.0.0.1:*; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="Abre esta página en la pantalla de tu iglesia y muestra los versículos desde Verlit, en tu celular.">
+<meta name="referrer" content="no-referrer">
+<title>Verlit en la pantalla</title>
+<link rel="icon" href="icono-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fuentes/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tv.css">
+</head>
+<body class="cargando">
+<div id="luz"></div>
+
+<main id="espera" class="escena">
+  <h1><img src="logo.svg" alt="Verlit"></h1>
+  <p id="guia">Escribe este código en tu celular</p>
+  <p id="codigo" aria-live="polite"><span></span><span></span></p>
+  <p id="aviso"></p>
+  <ol id="pasos">
+    <li>Abre Verlit en tu celular</li>
+    <li>Toca el ícono de la TV</li>
+    <li>Escribe el código, o apunta la cámara</li>
+  </ol>
+  <div id="qr"><canvas width="10" height="10"></canvas></div>
+</main>
+
+<section id="listo" class="escena">
+  <p class="grande">Pantalla conectada</p>
+  <p class="chico" id="listo-nota">El próximo versículo aparecerá aquí</p>
+</section>
+
+<section class="pasaje escena" aria-live="polite"><p class="texto"></p><footer><p class="referencia"></p><p class="version"></p><p class="paginas"></p></footer></section>
+<section class="pasaje escena" aria-live="polite"><p class="texto"></p><footer><p class="referencia"></p><p class="version"></p><p class="paginas"></p></footer></section>
+
+<nav id="mandos">
+  <button type="button" id="completa">Pantalla completa</button>
+  <button type="button" id="nuevo">Conectar otro celular</button>
+</nav>
+
+<div id="corte"><canvas width="44" height="44"></canvas><span></span></div>
+
+<noscript><p class="sin-js">Este navegador no puede mostrar los versículos. Prueba con el navegador de una computadora.</p></noscript>
+<script src="config.js"></script>
+<script src="qr.js"></script>
+<script src="tv.js"></script>
+</body>
+</html>

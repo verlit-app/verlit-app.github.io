@@ -1,0 +1,99 @@
+/* Pensado para navegadores de televisor viejos (Chrome 69 en adelante): sin gap, clamp, inset ni aspect-ratio.
+   1rem = 1/54 del alto de la pantalla: lo calcula tv.js, así todo se ve igual en 720p, 1080p y 4K. */
+@font-face { font-family: 'Instrument Serif'; font-display: block; src: url(fuentes/InstrumentSerif-Regular.woff2) format('woff2'), url(fuentes/InstrumentSerif-Regular.woff) format('woff'); }
+@font-face { font-family: 'Inter Tight'; font-display: block; font-weight: 400; src: url(fuentes/InterTight-Regular.woff2) format('woff2'), url(fuentes/InterTight-Regular.woff) format('woff'); }
+@font-face { font-family: 'Inter Tight'; font-display: block; font-weight: 500; src: url(fuentes/InterTight-Medium.woff2) format('woff2'), url(fuentes/InterTight-Medium.woff) format('woff'); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; font-size: 20px; background: #000; }
+body {
+  height: 100%; overflow: hidden; position: relative; background: #08090b; color: #f8f4eb;
+  font-family: 'Inter Tight', Arial, sans-serif; font-weight: 400; line-height: 1.3;
+  -webkit-font-smoothing: antialiased; transition: background-color .9s ease;
+}
+body.quieto { cursor: none; }
+
+#luz {
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: 0;
+  background: url(luz.jpg) center bottom / cover no-repeat; transition: opacity 1.4s ease;
+}
+.en-espera #luz { opacity: 1; }
+.en-listo #luz { opacity: .8; }
+.en-pasaje #luz { opacity: .34; }
+
+.escena { position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
+.en-espera #espera, .en-listo #listo, .pasaje.visible { opacity: 1; visibility: visible; transition: opacity .8s ease .12s, visibility 0s; }
+
+/* Espera: el código es lo único que importa. */
+#espera { text-align: center; }
+#espera h1 { position: absolute; left: 4.4rem; top: 3.2rem; line-height: 0; }
+#espera h1 img { display: block; height: 2.6rem; width: auto; }
+#guia { margin-top: 11.4rem; font: 400 3.7rem/1.1 'Instrument Serif', Georgia, serif; letter-spacing: -.012em; }
+#codigo { margin-top: 1.1rem; font-weight: 500; font-size: 14.4rem; line-height: 1.12; letter-spacing: .035em; white-space: nowrap; transition: opacity .5s ease; }
+#codigo span + span { margin-left: .26em; }
+.sin-codigo #codigo, .sin-codigo #qr, .sin-codigo #pasos { opacity: 0; }
+#aviso { position: absolute; left: 10%; right: 10%; top: 20rem; font: 400 4.4rem/1.15 'Instrument Serif', Georgia, serif; display: none; }
+.sin-codigo #aviso { display: block; }
+.sin-codigo #guia { display: none; }
+#pasos { position: absolute; left: 4.4rem; bottom: 4.2rem; list-style: none; text-align: left; font-size: 1.8rem; line-height: 1.35; color: #d8d3c8; counter-reset: p; }
+#pasos li { counter-increment: p; margin-top: .75rem; padding-left: 2.8rem; position: relative; }
+#pasos li:before { content: counter(p); position: absolute; left: 0; top: -.1em; font: 400 2.3rem/1.2 'Instrument Serif', Georgia, serif; color: #ffc978; }
+#qr { position: absolute; right: 4.4rem; bottom: 4.2rem; width: 15rem; height: 15rem; padding: 1.1rem; background: #ffe9c4; border-radius: .9rem; }
+#qr canvas { display: block; width: 12.8rem; height: 12.8rem; image-rendering: pixelated; }
+
+/* Conectada, todavía sin versículo. */
+#listo { text-align: center; padding-top: 18rem; }
+#listo .grande { font: 400 7rem/1.05 'Instrument Serif', Georgia, serif; letter-spacing: -.018em; }
+#listo .chico { margin-top: 1.2rem; font-size: 2.1rem; color: #d8d3c8; }
+
+/* El pasaje. El tamaño de letra y el ancho los decide tv.js midiendo. */
+.pasaje .texto {
+  position: absolute; left: 50%; top: 44%; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%);
+  font-family: 'Instrument Serif', Georgia, serif; letter-spacing: -.008em; text-align: center; white-space: pre-line; overflow-wrap: break-word; word-wrap: break-word;
+}
+/* A tamaño chico los trazos finos se pierden desde el fondo: se engordan apenas. */
+.pasaje.largo .texto { text-align: left; -webkit-text-stroke: .013em #f8f4eb; }
+.pasaje footer { position: absolute; left: 4.8rem; right: 4.8rem; bottom: 3rem; text-align: center; }
+.referencia { font: 400 4rem/1.1 'Instrument Serif', Georgia, serif; letter-spacing: -.01em; color: #ffc978; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.version { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: .25rem; font-size: 1.55rem; color: #b2afa8; min-height: 1.3em; }
+.paginas { position: absolute; right: 0; bottom: 0; font-size: 1.6rem; color: #d8d3c8; }
+
+/* Negro de verdad: ni luz, ni letras, ni avisos. */
+.en-negro { background: #000; }
+
+/* Botones: aparecen al mover el mouse o tocar el control remoto. */
+#mandos { position: absolute; right: 4.4rem; top: 3rem; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
+.con-mandos #mandos { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+#mandos button {
+  font: 500 1.35rem/1 'Inter Tight', Arial, sans-serif; color: #f8f4eb; background: #15171b; border: 1px solid #3b3834; border-radius: 2rem;
+  padding: 1rem 1.7rem; margin-left: .8rem; cursor: pointer; transition: background-color .15s ease, color .15s ease;
+}
+#mandos button:hover, #mandos button:focus { background: #ffe9c4; border-color: #ffe9c4; color: #1b1206; outline: none; }
+.en-espera #nuevo, #mandos button[hidden] { display: none; }
+
+/* Corte de conexión: un reloj chico que no distrae a nadie. */
+#corte { position: absolute; left: 2.2rem; bottom: 1.6rem; opacity: 0; font-size: 1.15rem; line-height: 1.6rem; color: #b2afa8; transition: opacity .6s ease; }
+#corte canvas { width: 1.6rem; height: 1.6rem; margin-right: .6rem; vertical-align: top; }
+.con-corte #corte { opacity: 1; }
+.en-negro #corte { opacity: 0; }
+
+.sin-js { position: relative; padding: 4rem; font-size: 2rem; }
+
+/* Pantallas verticales y celulares: todo en una columna. */
+@media (max-aspect-ratio: 1/1) {
+  #espera { overflow: auto; }
+  #espera h1 { left: 0; right: 0; top: 2rem; }
+  #espera h1 img { margin: 0 auto; }
+  #guia { margin-top: 7.4rem; font-size: 2rem; padding: 0 1rem; }
+  #codigo { font-size: 5.4rem; }
+  #qr, #pasos { position: static; margin: 1.6rem auto 0; }
+  #pasos { width: 21rem; font-size: 1.15rem; }
+  #aviso { font-size: 2.4rem; top: 14rem; }
+  #mandos { left: 0; right: 0; top: auto; bottom: 1rem; text-align: center; }
+  #mandos button { font-size: 1rem; padding: .8rem 1.1rem; margin: 0 .2rem; }
+  #listo .grande { font-size: 3.4rem; }
+  #listo .chico { font-size: 1.3rem; }
+  .pasaje footer { left: 1.6rem; right: 1.6rem; }
+  .referencia { font-size: 2.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01s !important; transition-delay: 0s !important; } }

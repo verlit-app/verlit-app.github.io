@@ -1,0 +1,16 @@
+@font-face { font-family: 'Instrument Serif'; font-display: swap; src: url(../fuentes/InstrumentSerif-Regular.woff2) format('woff2'), url(../fuentes/InstrumentSerif-Regular.woff) format('woff'); }
+@font-face { font-family: 'Inter Tight'; font-display: swap; font-weight: 400; src: url(../fuentes/InterTight-Regular.woff2) format('woff2'), url(../fuentes/InterTight-Regular.woff) format('woff'); }
+@font-face { font-family: 'Inter Tight'; font-display: swap; font-weight: 500; src: url(../fuentes/InterTight-Medium.woff2) format('woff2'), url(../fuentes/InterTight-Medium.woff) format('woff'); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: #08090b url(../luz.jpg) center bottom / auto 100% no-repeat; color: #f8f4eb; font: 400 17px/1.45 'Inter Tight', Arial, sans-serif; text-align: center; }
+main { min-height: 100%; max-width: 420px; margin: 0 auto; padding: 28px 24px; }
+.marca { line-height: 0; }
+.marca img { height: 28px; width: auto; }
+h1 { margin-top: 12vh; font: 400 40px/1.05 'Instrument Serif', Georgia, serif; letter-spacing: -.018em; }
+#codigo { margin-top: 20px; font-weight: 500; font-size: 58px; line-height: 1.1; letter-spacing: .04em; white-space: nowrap; }
+#codigo:empty { display: none; }
+#abrir { display: block; margin-top: 26px; padding: 18px; border-radius: 32px; background: #ffe9c4; color: #1b1206; font-weight: 500; font-size: 18px; text-decoration: none; }
+#abrir[hidden] { display: none; }
+#abrir:active { background: #ffc978; }
+#nota { margin-top: 22px; color: #d8d3c8; }
